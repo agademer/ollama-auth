@@ -1,10 +1,16 @@
 FROM ubuntu:24.04
 
+ARG OLLAMA_VERSION=0.32.2
+
 # Update and install wget to download caddy
 RUN apt-get update && apt-get install -y wget curl bash zstd
 
 # Download and install ollama
-RUN curl -fsSL https://ollama.com/install.sh | sh
+#RUN curl -fsSL https://ollama.com/install.sh | OLLAMA_VERSION=0.24.0 sh
+#RUN curl -fsSL https://ollama.com/install.sh | OLLAMA_VERSION=0.30.7 sh
+#RUN curl -fsSL https://ollama.com/install.sh | OLLAMA_VERSION=0.32.2 sh
+RUN curl -fsSL https://ollama.com/install.sh | OLLAMA_VERSION=${OLLAMA_VERSION} sh
+#RUN curl -fsSL https://ollama.com/install.sh |  sh
 
 # Download and install caddy
 RUN wget --no-check-certificate https://github.com/caddyserver/caddy/releases/download/v2.10.0/caddy_2.10.0_linux_amd64.tar.gz \

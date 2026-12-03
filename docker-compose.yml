@@ -2,12 +2,25 @@ services:
 
   ollama-auth:
 #    image: ghcr.io/g1ibby/ollama-auth:latest
+    image: ollama-auth:${OLLAMA_VERSION}
     build:
       context: .
       dockerfile: Dockerfile
+      args:
+        OLLAMA_VERSION: ${OLLAMA_VERSION:-0.32.2}
+        
+# to enable strace/gdb attach onto live process
+#    cap_add:
+#      - SYS_PTRACE
+#    security_opt:
+#      - seccomp:unconfined
+
     ports:
       - "11435:80"
     environment:
+#      - OLLAMA_FLASH_ATTENTION=false
+      - OLLAMA_CONTEXT_LENGTH=${OLLAMA_CONTEXT_LENGTH:-}
+      - OLLAMA_KEEP_ALIVE=${OLLAMA_KEEP_ALIVE:-5m}
       - OLLAMA_API_KEY=${OLLAMA_API_KEY:-}
       - OLLAMA_DEBUG=${OLLAMA_DEBUG:-0}
       - OLLAMA_NUM_PARALLEL=${OLLAMA_NUM_PARALLEL:-1}
